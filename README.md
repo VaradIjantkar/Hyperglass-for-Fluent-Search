@@ -2,9 +2,13 @@
 
 A glass launcher for Windows 11. The search field stays in place as results slide open beneath it. Choose live refraction or Windows blur.
 
-**Windows 11 x64** · Tested with Fluent Search **1.5.0.9** (desktop installer)
+[![Download Hyperglass 1.11 for Windows x64](media/download.svg)](https://github.com/VaradIjantkar/Hyperglass-for-Fluent-Search/releases/download/v1.11.0/Hyperglass-Setup-1.11.exe)
 
-The first installer is being prepared. When available, it will appear under [Releases](https://github.com/VaradIjantkar/Hyperglass-for-Fluent-Search/releases).
+**Windows 11 x64** · Tested against Fluent Search **1.5.0.9** (desktop installer) · [Release notes and checksums](https://github.com/VaradIjantkar/Hyperglass-for-Fluent-Search/releases/tag/v1.11.0)
+
+![A fixed search field expands into three sample results while ribbons of light move behind the refracted glass](media/hyperglass.gif)
+
+*Illustration using the Hyperglass renderer with synthetic artwork and sample results. The launcher interface is simulated.*
 
 ## Install
 
