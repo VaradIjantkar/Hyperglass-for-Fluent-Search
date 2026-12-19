@@ -1,0 +1,40 @@
+name: Render Hyperglass preview
+on:
+  push:
+    branches: [package-1.11]
+    paths: ['.github/workflows/demo-1.11.yml']
+permissions:
+  contents: write
+jobs:
+  preview:
+    if: github.repository == 'VaradIjantkar/Hyperglass-for-Fluent-Search'
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - name: Generate synthetic artwork and animate it through the renderer
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          git init -q
+          git fetch --quiet --depth=1 "https://github.com/$env:GITHUB_REPOSITORY.git" "$env:GITHUB_SHA"
+          git checkout --quiet --detach FETCH_HEAD
+          Set-Location preview
+          dotnet run --project Demo.csproj --configuration Release
+          node encode.mjs hyperglass.gif
+          Add-Type -AssemblyName System.Drawing
+          $image = [Drawing.Image]::FromFile((Resolve-Path hyperglass.gif).Path)
+          if ($image.GetFrameCount([Drawing.Imaging.FrameDimension]::Time) -ne 100) { throw 'Expected 100 frames' }
+          $image.Dispose()
+      - name: Add the preview to the main branch
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $payload = @{
+            message = 'Show Hyperglass on a moving synthetic background'
+            branch = 'main'
+            content = [Convert]::ToBase64String([IO.File]::ReadAllBytes((Resolve-Path preview/hyperglass.gif).Path))
+          }
+          $payload | ConvertTo-Json -Compress | Set-Content preview.json -Encoding utf8NoBOM
+          gh api --method PUT "repos/$env:GITHUB_REPOSITORY/contents/media/hyperglass.gif" --input preview.json --silent
