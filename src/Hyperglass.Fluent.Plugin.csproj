@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyVersionAttribute>false</GenerateAssemblyVersionAttribute>
+    <GenerateAssemblyFileVersionAttribute>false</GenerateAssemblyFileVersionAttribute>
+    <FluentDir Condition="'$(FluentDir)' == ''">$(ProgramFiles)\Fluent Search</FluentDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Glass.cs;Preset.cs;Lens.cs;Sample.cs;Backdrop.cs"/>
+    <Reference Include="$(FluentDir)\Blast.Core.dll;$(FluentDir)\Blast.Logics.dll;$(FluentDir)\Blast.UI.Core.dll;$(FluentDir)\Blast.API.dll;$(FluentDir)\Blast.API.Core.dll;$(FluentDir)\Avalonia.Base.dll;$(FluentDir)\Avalonia.Controls.dll;$(FluentDir)\SkiaSharp.dll">
+      <Private>false</Private>
+    </Reference>
+    <None Update="pluginsInfo.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

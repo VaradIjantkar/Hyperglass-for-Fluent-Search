@@ -1,0 +1,17 @@
+{
+    "IsEnabled":  true,
+    "InstalledVersion":  "1.11.0.0",
+    "PluginType":  "Dotnet",
+    "Name":  "Hyperglass",
+    "DisplayName":  "Hyperglass",
+    "Description":  "Installs and selects Hyperglass once. Adds a glass launcher with a fixed header and animated results. Local live screen sampling is optional and off by default.",
+    "PublisherName":  "Hyperglass community project",
+    "Version":  "1.11.0.0",
+    "MinimumFluentSearchVersion":  null,
+    "MaximumFluentSearchVersion":  null,
+    "URL":  null,
+    "DownloadURL":  null,
+    "IconUrl":  null,
+    "IconGlyph":  "",
+    "IconBase64":  null
+}

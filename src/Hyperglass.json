@@ -1,0 +1,25 @@
+{
+  "Id": "d292521b-0669-4891-8b73-a4398d67ee27",
+  "Name": "Hyperglass",
+  "Description": "Dark acrylic over the live desktop, with a refracted edge when the Hyperglass plugin is active.",
+  "SupportsDarkTheme": true,
+  "SupportsLightTheme": false,
+  "AllowColorChange": true,
+  "ThumbnailImageBase64": null,
+  "Appearance": {
+    "AccentColorType": "Manual",
+    "UseAccentBackground": false,
+    "UseWallpaperBackground": false,
+    "WallpaperImageBase64": "",
+    "UseAccentWindowBorder": false,
+    "ThemeColor": "#ff8ddcff",
+    "WindowOpacity": 0.2,
+    "WindowEffect": "AcrylicBlur",
+    "SelectedTheme": "Dark",
+    "SearchBarSize": 52,
+    "CornerRadius": 22,
+    "UseCustomSearchIcon": false,
+    "SearchBarWatermarkMode": "DateAndTime",
+    "CustomSearchWatermark": "Search anything"
+  }
+}
